@@ -87,15 +87,6 @@ export const tauriApi = {
     return invoke('set_language', { language });
   },
 
-  // Opens a GitHub link in the system default browser
-  openExternalUrl: async (url: string): Promise<void> => {
-    if (isTauriRuntime()) {
-      await invoke('open_external_url', { url });
-      return;
-    }
-    window.open(url, '_blank', 'noopener,noreferrer');
-  },
-
   // Event Listeners
   onTick: (cb: (payload: SpooferTickEvent) => void): Promise<UnlistenFn> => {
     return listen<SpooferTickEvent>('spoofer_tick', (e) => cb(e.payload));

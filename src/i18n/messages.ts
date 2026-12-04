@@ -43,6 +43,15 @@ const en = {
   'nav.settings': 'Settings',
   'sidebar.discordOn': 'Discord ON',
   'sidebar.discordOff': 'Discord OFF',
+  'support.title': 'Contact & support',
+  'dashboard.progressLabel': 'Session progress',
+  'dashboard.recentEvents': 'Recent events',
+  'support.close': 'Close',
+  'support.copyDiscord': 'Copy Discord username',
+  'support.tronAddress': 'TRON address',
+  'support.copyAddress': 'Copy address',
+  'support.copied': 'Copied to clipboard.',
+  'support.copyError': 'Select the text and copy it manually.',
 
   // Dashboard: status card
   'dashboard.statusLabel': 'STATUS:',
@@ -107,7 +116,7 @@ const en = {
   // Farm view
   'farm.title': 'Hour farm',
   'farm.subtitle': 'Selected games run one at a time (rotating every 30 min when multiple are picked) until you stop the farm or the timer ends.',
-  'farm.serverFixNotice': 'Discord patched multi-game hour farming on the server: only 1 hour per real hour is counted, no matter how many games run at once. With multiple games picked, mimic rotates through them one by one every 30 min instead of running extra processes.',
+  'farm.serverFixNotice': 'Discord patched multi-game hour farming on the server: only 1 hour per real hour is counted, no matter how many games run at once. With multiple games picked, marlbara.dev rotates through them one by one every 30 min instead of running extra processes.',
   'farm.untilStopped': 'Until stopped',
   'farm.durationHours': '{count} h',
   'farm.start': 'Start farm',
@@ -200,14 +209,6 @@ const en = {
   'console.clearTitle': 'Clear console',
   'console.empty': 'Console is empty',
 
-  // Star dialog
-  'star.title': 'Star us on GitHub',
-  'star.body':
-    'mimic has already spoofed {count} games, which is hours of saved time. The project is free and ad-free, and a star on GitHub helps it grow and keeps the author motivated to ship updates.',
-  'star.cta': 'Star the project',
-  'star.accepted': 'Starred',
-  'star.declined': 'Not now',
-
   // Runtime logs emitted by the frontend
   'logs.fetching': 'Loading the official Discord games database...',
   'logs.fetched': 'Database updated: {total} games total ({process} native processes + {rpc} Discord RPC).',
@@ -264,6 +265,15 @@ const ru: Record<MessageKey, string> = {
   'nav.settings': 'Настройки',
   'sidebar.discordOn': 'Discord ON',
   'sidebar.discordOff': 'Discord OFF',
+  'support.title': 'Связь и поддержка',
+  'dashboard.progressLabel': 'Прогресс сессии',
+  'dashboard.recentEvents': 'Последние события',
+  'support.close': 'Закрыть',
+  'support.copyDiscord': 'Копировать ник Discord',
+  'support.tronAddress': 'Адрес TRON',
+  'support.copyAddress': 'Копировать адрес',
+  'support.copied': 'Скопировано в буфер обмена.',
+  'support.copyError': 'Выделите текст и скопируйте вручную.',
 
   'dashboard.statusLabel': 'СТАТУС:',
   'dashboard.statusRunning': 'АКТИВНО',
@@ -325,7 +335,7 @@ const ru: Record<MessageKey, string> = {
 
   'farm.title': 'Фарм часов',
   'farm.subtitle': 'Выбранные игры запускаются по одной (смена каждые 30 мин, если выбрано несколько), пока вы не остановите фарм или не выйдет таймер.',
-  'farm.serverFixNotice': 'Discord на стороне сервера пофиксил умножение часов: теперь засчитывается только 1 час в час, сколько бы игр ни было запущено сразу. Если выбрать несколько игр, mimic будет по очереди переключать их каждые 30 минут, не плодя лишние процессы.',
+  'farm.serverFixNotice': 'Discord на стороне сервера пофиксил умножение часов: теперь засчитывается только 1 час в час, сколько бы игр ни было запущено сразу. Если выбрать несколько игр, marlbara.dev будет по очереди переключать их каждые 30 минут, не плодя лишние процессы.',
   'farm.untilStopped': 'До остановки',
   'farm.durationHours': '{count} ч',
   'farm.start': 'Начать фарм',
@@ -417,13 +427,6 @@ const ru: Record<MessageKey, string> = {
   'console.copyTitle': 'Скопировать все логи',
   'console.clearTitle': 'Очистить консоль',
   'console.empty': 'Консоль пуста',
-
-  'star.title': 'Поставь звезду на GitHub',
-  'star.body':
-    'mimic уже прошёл {count} игр — это часы сэкономленного времени. Проект бесплатный и без рекламы, а звезда на GitHub помогает ему развиваться и мотивирует автора выпускать обновления.',
-  'star.cta': 'Поставить звезду',
-  'star.accepted': 'Поставил',
-  'star.declined': 'Не поставлю',
 
   'logs.fetching': 'Загрузка официальной базы игр Discord...',
   'logs.fetched':

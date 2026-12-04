@@ -25,12 +25,11 @@ pub fn run() {
             commands::clear_history,
             commands::export_history,
             commands::import_history,
-            commands::open_external_url,
             commands::set_language,
             commands::start_fake_status,
             commands::stop_fake_status,
             commands::get_fake_status,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running mimic desktop application");
+        .expect("error while running marlbara.dev desktop application");
 }

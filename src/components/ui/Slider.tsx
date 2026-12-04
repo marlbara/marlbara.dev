@@ -49,7 +49,7 @@ export const Slider: React.FC<SliderProps> = ({
             'focus:outline-none focus:ring-1 focus:ring-discord/50'
           )}
           style={{
-            background: `linear-gradient(to right, #5865F2 0%, #6366f1 ${percentage}%, #1d1f2b ${percentage}%, #1d1f2b 100%)`,
+            background: `linear-gradient(to right, rgb(var(--signal-light)) ${percentage}%, #30464d ${percentage}%)`,
           }}
         />
       </div>

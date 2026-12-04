@@ -56,12 +56,12 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
   });
 
   return (
-    <div className="flex flex-col h-full bg-[#161722] border border-[#232535] rounded-xl p-4 gap-3 shadow-sm">
+    <div className="flex flex-col h-full bg-surface-200 border border-line rounded-xl p-4 gap-3 shadow-sm">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-white/5">
         <div>
           <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#5865F2]" />
+            <Layers className="w-4 h-4 text-signal-light" />
             {t('database.title')}
           </h2>
           <p className="text-xs text-neutral-400 mt-0.5">
@@ -82,7 +82,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
               placeholder={t('database.search')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#1b1c28] border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#5865F2]"
+              className="w-full bg-surface-300 border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-signal"
             />
           </div>
 
@@ -90,11 +90,11 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
             type="button"
             onClick={onRefresh}
             disabled={isFetching}
-            className="p-1.5 rounded-lg bg-[#1b1c28] border border-white/10 hover:bg-white/5 text-neutral-300 disabled:opacity-50"
+            className="p-1.5 rounded-lg bg-surface-300 border border-white/10 hover:bg-white/5 text-neutral-300 disabled:opacity-50"
             title={t('database.refresh')}
           >
             <RefreshCw
-              className={`w-4 h-4 ${isFetching ? 'animate-spin text-[#5865F2]' : ''}`}
+              className={`w-4 h-4 ${isFetching ? 'animate-spin text-signal-light' : ''}`}
             />
           </button>
         </div>
@@ -107,8 +107,8 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
           onClick={() => setActiveFilter('all')}
           className={`px-3 py-1.5 rounded-lg border transition-all flex items-center gap-1.5 ${
             activeFilter === 'all'
-              ? 'bg-[#5865F2]/20 border-[#5865F2] text-white font-semibold'
-              : 'bg-[#1b1c28] border-white/5 text-neutral-400 hover:text-white'
+              ? 'bg-signal/20 border-signal text-white font-semibold'
+              : 'bg-surface-300 border-white/5 text-neutral-400 hover:text-white'
           }`}
         >
           <span>{t('database.all')}</span>
@@ -123,7 +123,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
           className={`px-3 py-1.5 rounded-lg border transition-all flex items-center gap-1.5 ${
             activeFilter === 'process'
               ? 'bg-[#3b82f6]/20 border-[#3b82f6] text-[#60a5fa] font-semibold'
-              : 'bg-[#1b1c28] border-white/5 text-neutral-400 hover:text-white'
+              : 'bg-surface-300 border-white/5 text-neutral-400 hover:text-white'
           }`}
         >
           <Cpu className="w-3 h-3" />
@@ -139,7 +139,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
           className={`px-3 py-1.5 rounded-lg border transition-all flex items-center gap-1.5 ${
             activeFilter === 'rpc'
               ? 'bg-[#8b5cf6]/20 border-[#8b5cf6] text-[#a78bfa] font-semibold'
-              : 'bg-[#1b1c28] border-white/5 text-neutral-400 hover:text-white'
+              : 'bg-surface-300 border-white/5 text-neutral-400 hover:text-white'
           }`}
         >
           <Radio className="w-3 h-3" />
@@ -165,7 +165,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
             {filteredGames.slice(0, 300).map((game) => (
               <div
                 key={game.id}
-                className="flex items-center justify-between p-2 rounded-lg bg-[#1b1c28] border border-white/5 text-xs hover:border-[#5865F2]/40 transition-all"
+                className="flex items-center justify-between p-2 rounded-lg bg-surface-300 border border-white/5 text-xs hover:border-signal/40 transition-all"
               >
                 <div className="flex items-center gap-3 min-w-0 pr-2">
                   {game.icon_hash ? (
@@ -178,8 +178,8 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                       }}
                     />
                   ) : (
-                    <div className="w-6 h-6 rounded bg-[#242738] flex items-center justify-center flex-shrink-0">
-                      <Gamepad2 className="w-3.5 h-3.5 text-[#5865F2]" />
+                    <div className="w-6 h-6 rounded bg-surface-100 flex items-center justify-center flex-shrink-0">
+                      <Gamepad2 className="w-3.5 h-3.5 text-signal-light" />
                     </div>
                   )}
 

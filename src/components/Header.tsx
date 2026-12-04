@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl font-bold tracking-tight text-white font-mono">
-              mimic<span className="text-neutral-400 text-sm font-sans font-normal ml-1">v1.0</span>
+              marlbara.dev<span className="text-neutral-400 text-sm font-sans font-normal ml-1">v1.0</span>
             </h1>
             <Badge variant="default" className="text-[10px] uppercase font-mono py-0 text-discord-light border-discord/30">
               discord game spoofer

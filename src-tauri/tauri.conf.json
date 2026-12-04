@@ -1,7 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "mimic",
-  "version": "1.3.5",
+  "productName": "marlbara.dev",
+  "mainBinaryName": "marlbara",
+  "version": "1.3.6",
   "identifier": "com.mimic.spoofer",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -12,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "mimic",
+        "title": "marlbara.dev",
         "width": 1080,
         "height": 780,
         "minWidth": 950,

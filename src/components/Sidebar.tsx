@@ -1,6 +1,7 @@
 import React from 'react';
 import { LayoutDashboard, Timer, Smile, Gamepad2, Terminal, Settings } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
+import { SupportDialog } from '@/components/SupportDialog';
 
 export type ActiveTab = 'dashboard' | 'farm' | 'status' | 'database' | 'console' | 'settings';
 
@@ -27,21 +28,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside className="w-56 bg-[#111218] flex flex-col justify-between p-4 border-r border-white/5 select-none flex-shrink-0">
+    <aside className="w-52 bg-surface-300 flex flex-col justify-between p-4 border-r border-line select-none flex-shrink-0">
       <div className="space-y-6">
         {/* App Brand Header */}
-        <div className="flex items-center gap-3 px-2">
+        <div className="flex items-center gap-3 border-b border-line px-2 pb-4">
           <img
-            src="/mimic.png"
-            alt="mimic"
-            className="w-8 h-8 rounded-lg object-contain drop-shadow"
+            src="/marlbara.png"
+            alt=""
+            className="h-9 w-9 shrink-0 rounded-[5px] border border-line object-contain"
             onError={(e) => {
               (e.target as HTMLElement).style.display = 'none';
             }}
           />
           <div>
-            <span className="text-base font-bold text-white tracking-wide">
-              mimic
+            <span className="font-mono text-base font-semibold text-foreground">
+              marlbara.dev
             </span>
             <div className="flex items-center gap-1.5 mt-0.5">
               <span
@@ -57,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Navigation Items */}
-        <nav className="space-y-1">
+        <nav className="space-y-1 font-mono">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -65,15 +66,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 key={item.id}
                 onClick={() => onTabChange(item.id)}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`w-full flex items-center gap-3 border px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-colors ${
                   isActive
-                    ? 'bg-[#1f212d] text-white shadow-sm'
-                    : 'text-neutral-400 hover:text-white hover:bg-white/5'
+                    ? 'border-signal/80 bg-surface-100 text-signal-light'
+                    : 'border-transparent text-neutral-300 hover:text-white hover:bg-surface-100'
                 }`}
               >
                 <Icon
-                  className={`w-4 h-4 ${
-                    isActive ? 'text-[#5865F2]' : 'text-neutral-400'
+                  className={`w-4 h-4 shrink-0 ${
+                    isActive ? 'text-signal-light' : 'text-neutral-400'
                   }`}
                 />
                 <span>{item.label}</span>
@@ -84,8 +86,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Footer Info */}
-      <div className="px-2 text-[11px] text-neutral-500 font-mono border-t border-white/5 pt-3">
-        v1.3.4 • mimic-discord
+      <div className="border-t border-line pt-3 font-mono">
+        <SupportDialog />
       </div>
     </aside>
   );

@@ -96,8 +96,8 @@ const GameIcon: React.FC<{ game: Pick<SpoofableGameItem, 'id' | 'icon_hash'> }> 
       }}
     />
   ) : (
-    <div className="w-6 h-6 rounded bg-[#242738] flex items-center justify-center flex-shrink-0">
-      <Gamepad2 className="w-3.5 h-3.5 text-[#5865F2]" />
+    <div className="w-6 h-6 rounded bg-surface-100 flex items-center justify-center flex-shrink-0">
+      <Gamepad2 className="w-3.5 h-3.5 text-signal-light" />
     </div>
   );
 };
@@ -229,18 +229,18 @@ export const FakeStatusView: React.FC<FakeStatusViewProps> = ({ excludeAdult, is
     (form.game ? gameIconUrl(form.game, 128) : null);
 
   const inputClass = (valid: boolean) =>
-    `w-full bg-[#1b1c28] border rounded-lg px-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none ${
-      valid ? 'border-white/10 focus:border-[#5865F2]' : 'border-red-500/60'
+    `w-full bg-surface-300 border rounded-lg px-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none ${
+      valid ? 'border-white/10 focus:border-signal' : 'border-red-500/60'
     }`;
 
   return (
     <div className="flex flex-col h-full gap-3 overflow-hidden pr-1">
       {/* Title and controls */}
-      <div className="bg-[#161722] border border-[#232535] rounded-xl p-4 shadow-sm flex flex-col gap-2 flex-shrink-0">
+      <div className="bg-surface-200 border border-line rounded-xl p-4 shadow-sm flex flex-col gap-2 flex-shrink-0">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="flex-1 min-w-0">
             <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Smile className="w-4 h-4 text-[#5865F2]" />
+              <Smile className="w-4 h-4 text-signal-light" />
               {t('status.title')}
               {isActive && (
                 <span className="flex items-center gap-1.5 text-[11px] font-normal text-emerald-400">
@@ -267,7 +267,7 @@ export const FakeStatusView: React.FC<FakeStatusViewProps> = ({ excludeAdult, is
               type="button"
               disabled={isBusy || !isFormValid}
               onClick={handleStart}
-              className="py-2 px-5 rounded-lg bg-[#5865F2] hover:bg-[#4752c4] text-white font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+              className="py-2 px-5 rounded-lg bg-signal hover:bg-signal-hover text-white font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {isActive ? t('status.update') : t('status.start')}
             </button>
@@ -280,11 +280,11 @@ export const FakeStatusView: React.FC<FakeStatusViewProps> = ({ excludeAdult, is
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0 overflow-hidden">
         {/* Status form */}
-        <div className="bg-[#161722] border border-[#232535] rounded-xl p-4 flex flex-col gap-3 shadow-sm min-h-0 overflow-y-auto">
+        <div className="bg-surface-200 border border-line rounded-xl p-4 flex flex-col gap-3 shadow-sm min-h-0 overflow-y-auto">
           <div>
             <div className="text-[11px] text-neutral-400 mb-1">{t('status.game')}</div>
             {form.game ? (
-              <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#1b1c28] border border-white/5 text-xs">
+              <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-300 border border-white/5 text-xs">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <GameIcon game={form.game} />
                   <span className="font-medium text-white truncate">{form.game.name}</span>
@@ -315,8 +315,8 @@ export const FakeStatusView: React.FC<FakeStatusViewProps> = ({ excludeAdult, is
                   onClick={() => update({ activityType: type.value })}
                   className={`py-1.5 px-1 text-[11px] rounded border transition-all ${
                     form.activityType === type.value
-                      ? 'bg-[#5865F2] text-white border-[#5865F2] font-semibold'
-                      : 'bg-[#1b1c28] text-neutral-400 border-white/10 hover:text-white'
+                      ? 'bg-signal text-white border-signal font-semibold'
+                      : 'bg-surface-300 text-neutral-400 border-white/10 hover:text-white'
                   }`}
                 >
                   {t(type.labelKey)}
@@ -379,7 +379,7 @@ export const FakeStatusView: React.FC<FakeStatusViewProps> = ({ excludeAdult, is
           {/* Preview */}
           <div>
             <div className="text-[11px] text-neutral-400 mb-1">{t('status.preview')}</div>
-            <div className="p-3 rounded-lg bg-[#1b1c28] border border-white/5">
+            <div className="p-3 rounded-lg bg-surface-300 border border-white/5">
               <div className="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold mb-2">
                 {typeLabel}
               </div>
@@ -389,14 +389,14 @@ export const FakeStatusView: React.FC<FakeStatusViewProps> = ({ excludeAdult, is
                     key={previewImage}
                     src={previewImage}
                     alt=""
-                    className="w-14 h-14 rounded-lg object-cover flex-shrink-0 bg-[#242738]"
+                    className="w-14 h-14 rounded-lg object-cover flex-shrink-0 bg-surface-100"
                     onError={(e) => {
                       (e.target as HTMLElement).style.visibility = 'hidden';
                     }}
                   />
                 ) : (
-                  <div className="w-14 h-14 rounded-lg bg-[#242738] flex items-center justify-center flex-shrink-0">
-                    <Gamepad2 className="w-6 h-6 text-[#5865F2]" />
+                  <div className="w-14 h-14 rounded-lg bg-surface-100 flex items-center justify-center flex-shrink-0">
+                    <Gamepad2 className="w-6 h-6 text-signal-light" />
                   </div>
                 )}
                 <div className="min-w-0 text-xs">
@@ -415,7 +415,7 @@ export const FakeStatusView: React.FC<FakeStatusViewProps> = ({ excludeAdult, is
         </div>
 
         {/* Game search */}
-        <div className="bg-[#161722] border border-[#232535] rounded-xl p-4 flex flex-col shadow-sm min-h-0 overflow-hidden">
+        <div className="bg-surface-200 border border-line rounded-xl p-4 flex flex-col shadow-sm min-h-0 overflow-hidden">
           <div className="relative flex-shrink-0">
             <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
@@ -423,7 +423,7 @@ export const FakeStatusView: React.FC<FakeStatusViewProps> = ({ excludeAdult, is
               placeholder={t('database.search')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#1b1c28] border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#5865F2]"
+              className="w-full bg-surface-300 border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-signal"
             />
           </div>
 
@@ -448,8 +448,8 @@ export const FakeStatusView: React.FC<FakeStatusViewProps> = ({ excludeAdult, is
                     }
                     className={`w-full flex items-center gap-2.5 p-2 rounded-lg border text-xs text-left transition-all ${
                       isSelected
-                        ? 'bg-[#5865F2]/15 border-[#5865F2]'
-                        : 'bg-[#1b1c28] border-white/5 hover:border-white/20'
+                        ? 'bg-signal/15 border-signal'
+                        : 'bg-surface-300 border-white/5 hover:border-white/20'
                     }`}
                   >
                     <GameIcon game={game} />

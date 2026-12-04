@@ -30,11 +30,11 @@ export const ConsoleView: React.FC<ConsoleViewProps> = ({ logs, onClear }) => {
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#161722] border border-[#232535] rounded-xl p-4 gap-3 shadow-sm">
+    <div className="flex flex-col h-full bg-surface-200 border border-line rounded-xl p-4 gap-3 shadow-sm">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-white/5">
         <div className="flex items-center gap-2">
-          <Terminal className="w-4 h-4 text-[#5865F2]" />
+          <Terminal className="w-4 h-4 text-signal-light" />
           <h2 className="text-sm font-semibold text-white">
             {t('console.title')}
           </h2>
@@ -49,8 +49,8 @@ export const ConsoleView: React.FC<ConsoleViewProps> = ({ logs, onClear }) => {
             onClick={() => setAutoScroll(!autoScroll)}
             className={`p-1.5 rounded-lg border text-xs flex items-center gap-1 transition-all ${
               autoScroll
-                ? 'bg-[#1b1c28] border-[#5865F2]/40 text-[#5865F2]'
-                : 'bg-[#1b1c28] border-white/10 text-neutral-400'
+                ? 'bg-surface-300 border-signal/40 text-signal-light'
+                : 'bg-surface-300 border-white/10 text-neutral-400'
             }`}
             title={t('console.autoscroll')}
           >
@@ -61,7 +61,7 @@ export const ConsoleView: React.FC<ConsoleViewProps> = ({ logs, onClear }) => {
           <button
             type="button"
             onClick={handleCopyLogs}
-            className="p-1.5 rounded-lg bg-[#1b1c28] border border-white/10 text-neutral-400 hover:text-white text-xs flex items-center gap-1 transition-all"
+            className="p-1.5 rounded-lg bg-surface-300 border border-white/10 text-neutral-400 hover:text-white text-xs flex items-center gap-1 transition-all"
             title={t('console.copyTitle')}
           >
             {copied ? (
@@ -75,7 +75,7 @@ export const ConsoleView: React.FC<ConsoleViewProps> = ({ logs, onClear }) => {
           <button
             type="button"
             onClick={onClear}
-            className="p-1.5 rounded-lg bg-[#1b1c28] border border-white/10 text-neutral-400 hover:text-red-400 text-xs flex items-center gap-1 transition-all"
+            className="p-1.5 rounded-lg bg-surface-300 border border-white/10 text-neutral-400 hover:text-red-400 text-xs flex items-center gap-1 transition-all"
             title={t('console.clearTitle')}
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -87,7 +87,7 @@ export const ConsoleView: React.FC<ConsoleViewProps> = ({ logs, onClear }) => {
       {/* Log output */}
       <div
         ref={logContainerRef}
-        className="flex-1 bg-[#101117] border border-[#1d1f2b] rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-[#d1d5db]"
+        className="flex-1 bg-surface-400 border border-line rounded-lg p-3 font-mono text-xs overflow-y-auto space-y-1 text-foreground"
       >
         {logs.length === 0 ? (
           <div className="h-full flex items-center justify-center text-neutral-500 text-xs">
@@ -107,7 +107,7 @@ export const ConsoleView: React.FC<ConsoleViewProps> = ({ logs, onClear }) => {
                     ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
                     : log.level === 'success'
                     ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                    : 'bg-[#5865F2]/10 text-indigo-300 border border-[#5865F2]/20'
+                    : 'bg-signal/10 text-indigo-300 border border-signal/20'
                 }`}
               >
                 {log.level}

@@ -247,7 +247,7 @@ export function useSpooferEvents() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `mimic-history-${Date.now()}.json`;
+      a.download = `marlbara-history-${Date.now()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       addLog('success', t('logs.historyExported'));

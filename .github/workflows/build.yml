@@ -62,17 +62,17 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: 1
         with:
           tagName: v__VERSION__
-          releaseName: 'mimic v__VERSION__'
+          releaseName: 'marlbara.dev v__VERSION__'
           releaseBody: |
-            **mimic v__VERSION__**
+            **marlbara.dev v__VERSION__**
 
             **Windows**
-            - `mimic___VERSION___x64-setup.exe` — installer (Start Menu + desktop shortcut)
-            - `mimic___VERSION___x64_portable.exe` — portable single exe, just run it, no installation
+            - `*-setup.exe` — installer (Start Menu + desktop shortcut)
+            - `marlbara___VERSION___x64_portable.exe` — portable single exe, just run it, no installation
 
             **Linux**
-            - `mimic___VERSION___amd64.AppImage` — portable, `chmod +x` and run
-            - `mimic___VERSION___amd64.deb` — Debian/Ubuntu package
+            - `*.AppImage` — portable, `chmod +x` and run
+            - `*.deb` — Debian/Ubuntu package
 
             Linux limitation: Discord's database has native executables for only 8 games on Linux, so native mode cannot go past them. See the README for details.
           releaseDraft: true
@@ -85,9 +85,9 @@ jobs:
         shell: pwsh
         run: |
           $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
-          $source = 'src-tauri/target/release/mimic.exe'
+          $source = 'src-tauri/target/release/marlbara.exe'
           if (-not (Test-Path $source)) { throw "Release exe not found at $source" }
-          $asset = "mimic_${version}_x64_portable.exe"
+          $asset = "marlbara_${version}_x64_portable.exe"
           Copy-Item $source $asset -Force
           "PORTABLE_ASSET=$asset" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           Write-Host "Prepared $asset ($((Get-Item $asset).Length) bytes)"

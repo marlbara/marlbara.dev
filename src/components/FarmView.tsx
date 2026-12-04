@@ -81,8 +81,8 @@ const GameIcon: React.FC<{ game: SpoofableGameItem }> = ({ game }) =>
       }}
     />
   ) : (
-    <div className="w-6 h-6 rounded bg-[#242738] flex items-center justify-center flex-shrink-0">
-      <Gamepad2 className="w-3.5 h-3.5 text-[#5865F2]" />
+    <div className="w-6 h-6 rounded bg-surface-100 flex items-center justify-center flex-shrink-0">
+      <Gamepad2 className="w-3.5 h-3.5 text-signal-light" />
     </div>
   );
 
@@ -184,10 +184,10 @@ export const FarmView: React.FC<FarmViewProps> = ({
   return (
     <div className="flex flex-col h-full gap-3 overflow-hidden pr-1">
       {/* Status and controls */}
-      <div className="bg-[#161722] border border-[#232535] rounded-xl p-4 shadow-sm flex flex-col gap-3 flex-shrink-0">
+      <div className="bg-surface-200 border border-line rounded-xl p-4 shadow-sm flex flex-col gap-3 flex-shrink-0">
         <div>
           <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-            <Timer className="w-4 h-4 text-[#5865F2]" />
+            <Timer className="w-4 h-4 text-signal-light" />
             {t('farm.title')}
           </h2>
           <p className="text-xs text-neutral-400 mt-0.5">{t('farm.subtitle')}</p>
@@ -208,8 +208,8 @@ export const FarmView: React.FC<FarmViewProps> = ({
                 onClick={() => setDurationSecs(preset)}
                 className={`py-1.5 px-1 text-[11px] rounded border transition-all disabled:opacity-50 ${
                   durationSecs === preset
-                    ? 'bg-[#5865F2] text-white border-[#5865F2] font-semibold'
-                    : 'bg-[#1b1c28] text-neutral-400 border-white/10 hover:text-white'
+                    ? 'bg-signal text-white border-signal font-semibold'
+                    : 'bg-surface-300 text-neutral-400 border-white/10 hover:text-white'
                 }`}
               >
                 {durationLabel(preset)}
@@ -258,7 +258,7 @@ export const FarmView: React.FC<FarmViewProps> = ({
                   type="button"
                   disabled={!isIdle}
                   onClick={() => setSelectedIds([])}
-                  className="py-2 px-3 rounded-lg bg-[#1b1c28] hover:bg-[#242636] border border-white/10 text-neutral-300 hover:text-white font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
+                  className="py-2 px-3 rounded-lg bg-surface-300 hover:bg-line border border-white/10 text-neutral-300 hover:text-white font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
                   title={t('farm.clear')}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -269,7 +269,7 @@ export const FarmView: React.FC<FarmViewProps> = ({
                 type="button"
                 disabled={!isIdle || availableGames.length === 0}
                 onClick={handleSelectAll}
-                className="py-2 px-4 rounded-lg bg-[#1b1c28] hover:bg-[#242636] border border-white/10 text-white font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
+                className="py-2 px-4 rounded-lg bg-surface-300 hover:bg-line border border-white/10 text-white font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
               >
                 <Layers className="w-3.5 h-3.5" />
                 {t('farm.allGames')}
@@ -278,7 +278,7 @@ export const FarmView: React.FC<FarmViewProps> = ({
                 type="button"
                 disabled={!isIdle || selectedGames.length === 0}
                 onClick={() => onStart(selectedGames.map((g) => g.id), durationSecs)}
-                className="py-2 px-6 rounded-lg bg-[#5865F2] hover:bg-[#4752c4] text-white font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="py-2 px-6 rounded-lg bg-signal hover:bg-signal-hover text-white font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {t('farm.start')}
               </button>
@@ -293,7 +293,7 @@ export const FarmView: React.FC<FarmViewProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0 overflow-hidden">
         {/* Fixed game set */}
-        <div className="bg-[#161722] border border-[#232535] rounded-xl p-4 flex flex-col shadow-sm min-h-0 overflow-hidden">
+        <div className="bg-surface-200 border border-line rounded-xl p-4 flex flex-col shadow-sm min-h-0 overflow-hidden">
           <div className="flex items-center justify-between pb-2 border-b border-white/5 flex-shrink-0">
             <h3 className="text-sm font-semibold text-white">{t('farm.selected')}</h3>
             <span className="text-[11px] font-mono text-neutral-400">
@@ -311,7 +311,7 @@ export const FarmView: React.FC<FarmViewProps> = ({
                 {selectedGames.slice(0, MAX_SELECTED_ROWS).map((game) => (
                   <div
                     key={game.id}
-                    className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#1b1c28] border border-white/5 text-xs"
+                    className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-300 border border-white/5 text-xs"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <GameIcon game={game} />
@@ -350,7 +350,7 @@ export const FarmView: React.FC<FarmViewProps> = ({
         </div>
 
         {/* Game search */}
-        <div className="bg-[#161722] border border-[#232535] rounded-xl p-4 flex flex-col shadow-sm min-h-0 overflow-hidden">
+        <div className="bg-surface-200 border border-line rounded-xl p-4 flex flex-col shadow-sm min-h-0 overflow-hidden">
           <div className="relative flex-shrink-0">
             <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
@@ -358,7 +358,7 @@ export const FarmView: React.FC<FarmViewProps> = ({
               placeholder={t('database.search')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#1b1c28] border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#5865F2]"
+              className="w-full bg-surface-300 border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-signal"
             />
           </div>
 
@@ -376,7 +376,7 @@ export const FarmView: React.FC<FarmViewProps> = ({
                 return (
                   <div
                     key={game.id}
-                    className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#1b1c28] border border-white/5 text-xs"
+                    className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-300 border border-white/5 text-xs"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <GameIcon game={game} />

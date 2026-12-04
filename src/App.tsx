@@ -6,10 +6,9 @@ import { FakeStatusView } from '@/components/FakeStatusView';
 import { DatabaseView } from '@/components/DatabaseView';
 import { ConsoleView } from '@/components/ConsoleView';
 import { SettingsView } from '@/components/SettingsView';
-import { GithubStarDialog } from '@/components/GithubStarDialog';
 import { useDiscordStatus } from '@/hooks/useDiscordStatus';
 import { useSpooferEvents } from '@/hooks/useSpooferEvents';
-import { useStarPrompt } from '@/hooks/useStarPrompt';
+import { useI18n } from '@/i18n/I18nProvider';
 import type { SpooferConfig } from '@/types/spoofer';
 
 const EXCLUDE_ADULT_KEY = 'mimic.exclude_adult';
@@ -23,6 +22,7 @@ function readExcludeAdult(): boolean {
 }
 
 export const App: React.FC = () => {
+  const { t } = useI18n();
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [isFarmRun, setIsFarmRun] = useState(false);
   const [config, setConfig] = useState<SpooferConfig>(() => ({
@@ -69,9 +69,6 @@ export const App: React.FC = () => {
     actions,
   } = useSpooferEvents();
 
-  // "Star us on GitHub" dialog — appears once the threshold of spoofed games is reached
-  const starPrompt = useStarPrompt(historyCount);
-
   // With beta off only native OS games may run, no matter what was picked earlier.
   const effectiveConfig = useMemo<SpooferConfig>(
     () => ({
@@ -101,7 +98,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#0d0e14] text-foreground select-none font-sans">
+    <div className="flex h-screen w-screen overflow-hidden bg-background text-foreground select-none font-sans">
       {/* Left Navigation Sidebar */}
       <Sidebar
         activeTab={activeTab}
@@ -110,7 +107,12 @@ export const App: React.FC = () => {
       />
 
       {/* Main Content Workspace */}
-      <main className="flex-1 flex flex-col p-4 overflow-hidden min-w-0 bg-[#0e0f16]">
+      <main className="workspace-grid flex-1 flex flex-col px-5 pb-4 pt-4 overflow-hidden min-w-0 bg-background">
+        {activeTab === 'dashboard' && (
+          <h1 className="mb-3 shrink-0 border-b border-line pb-2 font-mono text-lg font-semibold uppercase tracking-wide text-foreground">
+            {t('nav.dashboard')}
+          </h1>
+        )}
         {errorMessage && (
           <div className="mb-3 p-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center justify-between">
             <span>{errorMessage}</span>
@@ -186,13 +188,6 @@ export const App: React.FC = () => {
         </div>
       </main>
 
-      <GithubStarDialog
-        open={starPrompt.isOpen}
-        gamesCount={starPrompt.gamesCount}
-        onOpenRepo={starPrompt.openRepo}
-        onAccept={starPrompt.accept}
-        onDecline={starPrompt.decline}
-      />
     </div>
   );
 };

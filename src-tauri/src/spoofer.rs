@@ -385,12 +385,12 @@ pub async fn run_spoofer(
         }
     } else if is_russian() {
         format!(
-            "Старт mimic: режим {}, цель {} игр, батч {}, удержание {} сек",
+            "Старт marlbara.dev: режим {}, цель {} игр, батч {}, удержание {} сек",
             mode_str, target_count, batch_size, config.hold_duration_secs
         )
     } else {
         format!(
-            "mimic started: mode {}, target {} games, batch {}, hold {} sec",
+            "marlbara.dev started: mode {}, target {} games, batch {}, hold {} sec",
             mode_str, target_count, batch_size, config.hold_duration_secs
         )
     };

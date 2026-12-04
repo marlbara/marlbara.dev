@@ -95,9 +95,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="flex flex-col gap-3 h-full overflow-hidden pr-1">
-      {/* 1. TOP STATUS CARD */}
-      <div className="bg-[#161722] border border-[#232535] rounded-xl p-4 shadow-sm flex flex-col gap-2.5 flex-shrink-0">
-        <div className="flex items-center gap-2 text-sm font-semibold">
+      <div className="bg-gradient-to-r from-surface-100 to-surface-200 border border-line rounded-xl p-4 flex flex-col gap-2 flex-shrink-0">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-semibold tracking-wide">
           <span className="text-white">{t('dashboard.statusLabel')}</span>
           {isRunning && (
             <span className="text-emerald-400 font-bold flex items-center gap-1.5">
@@ -125,15 +124,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           )}
         </div>
 
-        {/* Big Progress Bar Pill */}
-        <div className="relative w-full h-8 rounded-full bg-[#1b1c28] border border-white/5 overflow-hidden flex items-center justify-center">
+        <span aria-hidden="true" className="font-mono text-3xl font-semibold leading-none text-signal-light">
+          {progressPercent}%
+        </span>
+        <div
+          role="progressbar"
+          aria-label={t('dashboard.progressLabel')}
+          aria-valuenow={progressPercent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="h-2 w-full overflow-hidden border border-line bg-surface-400"
+        >
           <div
-            className="absolute left-0 top-0 bottom-0 bg-[#5865F2] rounded-full transition-all duration-300"
+            className="h-full bg-signal-light transition-[width] duration-300"
             style={{ width: `${progressPercent}%` }}
           />
-          <span className="relative z-10 font-mono text-xs font-bold text-white drop-shadow">
-            {progressPercent}%
-          </span>
         </div>
 
         {/* Subtitle */}
@@ -177,7 +182,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* 2. MIDDLE TWO-COLUMN SECTION */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0 overflow-hidden">
         {/* Left Card: Управление батчами */}
-        <div className="bg-[#161722] border border-[#232535] rounded-xl p-4 flex flex-col justify-between shadow-sm min-h-0 overflow-y-auto">
+        <div className="bg-surface-200 border border-line rounded-xl p-4 flex flex-col justify-between shadow-sm min-h-0 overflow-y-auto">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-white">
@@ -206,8 +211,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     onClick={() => onConfigChange((prev) => ({ ...prev, spoof_mode: 'hybrid' }))}
                     className={`py-1.5 px-1.5 text-[11px] rounded border transition-all text-center flex flex-col items-center justify-center ${
                       config.spoof_mode === 'hybrid'
-                        ? 'bg-[#5865F2] text-white border-[#5865F2] font-semibold shadow-sm'
-                        : 'bg-[#1b1c28] text-neutral-400 border-white/10 hover:text-white'
+                        ? 'bg-signal text-white border-signal font-semibold shadow-sm'
+                        : 'bg-surface-300 text-neutral-400 border-white/10 hover:text-white'
                     }`}
                     title={t('dashboard.tabAllTitle')}
                   >
@@ -227,7 +232,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     className={`py-1.5 px-1.5 text-[11px] rounded border transition-all text-center flex flex-col items-center justify-center ${
                       config.spoof_mode === 'rpc_only'
                         ? 'bg-[#8b5cf6] text-white border-[#8b5cf6] font-semibold shadow-sm'
-                        : 'bg-[#1b1c28] text-neutral-400 border-white/10 hover:text-white'
+                        : 'bg-surface-300 text-neutral-400 border-white/10 hover:text-white'
                     }`}
                     title={t('dashboard.tabOtherTitle')}
                   >
@@ -247,7 +252,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     className={`py-1.5 px-1.5 text-[11px] rounded border transition-all text-center flex flex-col items-center justify-center ${
                       config.spoof_mode === 'process_only'
                         ? 'bg-[#3b82f6] text-white border-[#3b82f6] font-semibold shadow-sm'
-                        : 'bg-[#1b1c28] text-neutral-400 border-white/10 hover:text-white'
+                        : 'bg-surface-300 text-neutral-400 border-white/10 hover:text-white'
                     }`}
                     title={t('dashboard.tabProcessTitle')}
                   >
@@ -291,7 +296,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <span className="text-neutral-300">
                   {t('dashboard.parallel')}
                 </span>
-                <span className="font-mono font-bold text-[#5865F2]">
+                <span className="font-mono font-bold text-signal-light">
                   {config.batch_size}
                 </span>
               </div>
@@ -307,7 +312,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     batch_size: Number(e.target.value),
                   }))
                 }
-                className="w-full h-1.5 rounded-lg appearance-none cursor-pointer bg-[#242636] accent-[#5865F2] disabled:opacity-50"
+                className="w-full h-1.5 rounded-lg appearance-none cursor-pointer bg-line accent-signal-light disabled:opacity-50"
               />
             </div>
 
@@ -347,8 +352,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     }
                     className={`py-1 text-[10px] font-mono rounded border transition-all ${
                       config.hold_duration_secs === preset.val
-                        ? 'bg-[#5865F2] text-white border-[#5865F2] font-semibold'
-                        : 'bg-[#1b1c28] text-neutral-400 border-white/10 hover:text-white'
+                        ? 'bg-signal text-white border-signal font-semibold'
+                        : 'bg-surface-300 text-neutral-400 border-white/10 hover:text-white'
                     }`}
                   >
                     {preset.label}
@@ -369,7 +374,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     hold_duration_secs: Number(e.target.value),
                   }))
                 }
-                className="w-full h-1.5 rounded-lg appearance-none cursor-pointer bg-[#242636] accent-[#5865F2] disabled:opacity-50 mt-1"
+                className="w-full h-1.5 rounded-lg appearance-none cursor-pointer bg-line accent-signal-light disabled:opacity-50 mt-1"
               />
             </div>
 
@@ -379,7 +384,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={onStart}
-                  className="flex-1 py-2 px-4 rounded-lg bg-[#5865F2] hover:bg-[#4752c4] text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-md shadow-discord/20 active:scale-[0.98]"
+                  className="flex-1 py-2 px-4 rounded-lg bg-signal hover:bg-signal-hover text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-md shadow-discord/20 active:scale-[0.98]"
                 >
                   {t('dashboard.start')}
                 </button>
@@ -389,7 +394,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={onPause}
-                  className="flex-1 py-2 px-4 rounded-lg bg-[#5865F2] hover:bg-[#4752c4] text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-md shadow-discord/20 active:scale-[0.98]"
+                  className="flex-1 py-2 px-4 rounded-lg bg-signal hover:bg-signal-hover text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-md shadow-discord/20 active:scale-[0.98]"
                 >
                   {t('dashboard.pause')}
                 </button>
@@ -446,7 +451,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Right Card: Список запущенных фейковых процессов */}
-        <div className="bg-[#161722] border border-[#232535] rounded-xl p-4 flex flex-col shadow-sm min-h-0 overflow-hidden">
+        <div className="bg-surface-200 border border-line rounded-xl p-4 flex flex-col shadow-sm min-h-0 overflow-hidden">
           <div className="flex items-center justify-between pb-2 border-b border-white/5 flex-shrink-0">
             <h2 className="text-sm font-semibold text-white">
               {t('dashboard.activeProcesses')}
@@ -469,7 +474,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               tickData.active_batch.map((game, idx) => (
                 <div
                   key={`${game.id}-${idx}`}
-                  className="flex items-center justify-between p-2 rounded-lg bg-[#1a1c29] border border-white/5 text-xs hover:border-discord/30 transition-all"
+                  className="flex items-center justify-between p-2 rounded-lg bg-surface-200 border border-white/5 text-xs hover:border-discord/30 transition-all"
                 >
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
                     {/* Game Icon */}
@@ -484,8 +489,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         }}
                       />
                     ) : (
-                      <div className="w-5 h-5 rounded bg-[#242738] flex items-center justify-center flex-shrink-0">
-                        <Gamepad2 className="w-3 h-3 text-[#5865F2]" />
+                      <div className="w-5 h-5 rounded bg-surface-100 flex items-center justify-center flex-shrink-0">
+                        <Gamepad2 className="w-3 h-3 text-signal-light" />
                       </div>
                     )}
                     <div className="min-w-0 truncate">
@@ -518,9 +523,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </div>
 
-      {/* 3. BOTTOM LOGS CONSOLE */}
-      <div className="bg-[#101117] border border-[#1d1f2b] rounded-lg p-3 h-36 flex flex-col font-mono text-[11px] shadow-inner flex-shrink-0">
-        <div className="flex-1 overflow-y-auto space-y-1 pr-1 text-[#d1d5db]">
+      <div className="bg-surface-400 border border-line rounded-lg p-3 h-28 flex flex-col font-mono text-[11px] flex-shrink-0">
+        <h2 className="mb-2 border-b border-line pb-1 text-xs font-semibold text-foreground">
+          {t('dashboard.recentEvents')}
+        </h2>
+        <div className="flex-1 overflow-y-auto space-y-1 pr-1 text-foreground">
           {logs.length === 0 ? (
             <div className="text-neutral-500 italic">{t('dashboard.waitingEvents')}</div>
           ) : (

@@ -4,6 +4,9 @@
 
 :root {
   color-scheme: dark;
+  --signal: 39 105 121;
+  --signal-hover: 49 116 132;
+  --signal-light: 150 220 230;
 }
 
 body {
@@ -12,21 +15,33 @@ body {
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-/* Custom sleek scrollbar */
+.workspace-grid {
+  background-image:
+    linear-gradient(rgb(150 220 230 / 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(150 220 230 / 0.028) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgb(var(--signal-light));
+  outline-offset: 3px;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(18, 19, 29, 0.6);
+  background: #0e191d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 9999px;
+  background: #35525a;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: #507681;
 }
