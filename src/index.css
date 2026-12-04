@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --signal: 39 105 121;
+  --signal-hover: 49 116 132;
+  --signal-light: 150 220 230;
+}
+
+body {
+  margin: 0;
+  user-select: none;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.workspace-grid {
+  background-image:
+    linear-gradient(rgb(150 220 230 / 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(150 220 230 / 0.028) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgb(var(--signal-light));
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e191d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #35525a;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #507681;
+}
